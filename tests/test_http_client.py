@@ -43,3 +43,25 @@ def test_api_request_refreshes_when_token_is_dict():
     resp = c.request("GET", "/me", api=True)
 
     assert resp["headers"].get("Authorization") == "Bearer fresh-token"
+
+
+def test_dict_token_is_replaced_with_oauth2token_after_refresh():
+    """Bug reproducer: dict token must be replaced by a real OAuth2Token."""
+    c = Client()
+    c.oauth2_token = {"access_token": "stale", "expires_at": 0}
+
+    c.request("GET", "/me", api=True)
+
+    assert isinstance(c.oauth2_token, OAuth2Token)
+    assert c.oauth2_token.access_token == "fresh-token"
+
+
+def test_non_empty_dict_token_triggers_refresh():
+    """Bug reproducer: even a dict with valid-looking keys should refresh."""
+    c = Client()
+    c.oauth2_token = {"access_token": "old", "expires_at": 9999999999}
+
+    resp = c.request("GET", "/data", api=True)
+
+    assert resp["headers"].get("Authorization") == "Bearer fresh-token"
+    assert isinstance(c.oauth2_token, OAuth2Token)

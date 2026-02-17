@@ -60,6 +60,22 @@ Create `EXPLANATION.md` (max 250 words) containing:
 - **Why does your fix solve it?**
 - **One realistic case / edge case your tests still don’t cover**
 
+## How to Run Tests
+
+### Locally
+
+```bash
+pip install -r requirements.txt
+python -m pytest tests/ -v
+```
+
+### With Docker
+
+```bash
+docker build -t ai-experts-assignment-3 .
+docker run --rm ai-experts-assignment-3
+```
+
 ## Submission
 
 - Submit a public GitHub repository URL containing your solution to the Google form link provided.

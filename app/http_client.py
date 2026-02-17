@@ -29,7 +29,7 @@ class Client:
         if api:
             if not self.oauth2_token or (
                 isinstance(self.oauth2_token, OAuth2Token) and self.oauth2_token.expired
-            ):
+            ) or isinstance(self.oauth2_token, dict):
                 self.refresh_oauth2()
 
             if isinstance(self.oauth2_token, OAuth2Token):
